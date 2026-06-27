@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Insurance Cost Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Medical Insurance Cost Prediction</h1>
+
+        <form action="/predict" method="POST">
+
+            <input type="number" name="age" placeholder="Age" required>
+
+            <select name="sex" required>
+                <option value="">Select Gender</option>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+
+            <input type="number" step="0.01" name="bmi" placeholder="BMI" required>
+
+            <input type="number" name="children" placeholder="Children" required>
+
+            <select name="smoker" required>
+                <option value="">Smoker?</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <select name="region" required>
+                <option value="">Select Region</option>
+                <option value="0">Southwest</option>
+                <option value="1">Southeast</option>
+                <option value="2">Northwest</option>
+                <option value="3">Northeast</option>
+            </select>
+
+            <button type="submit">Predict</button>
+
+        </form>
+
+        <h2>{{ prediction_text }}</h2>
+
+    </div>
+
+</body>
+</html>
